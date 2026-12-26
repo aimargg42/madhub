@@ -28,7 +28,7 @@ A 26 de diciembre de 2026, con la 0.2.3. Hay tres niveles, y no valen lo mismo:
 | «Ajustar teclas» | Real | Localizó Esc, Inicio y «<» |
 | Cambio de teclas | Real | Bloq Mayús y una flecha escribiendo «a», y Bloq Mayús restablecida |
 | Multimedia | Real | Funciona en la 0.2.3; falló en las anteriores |
-| Macros en una tecla | Wine | La persona confirmó la 0.2.3 en general, sin detallar las macros |
+| Macros en una tecla | Real | Probada con la 0.2.3, fuera de pruebas específicas en juegos |
 
 ## Aplicación
 
