@@ -54,7 +54,7 @@ programa oficial: todo se hace con teclas Fn. Queríamos una app de Windows que 
 
 ## Instalación
 
-1. Descarga `MadHub.exe` de la página de versiones (Releases) de este repositorio. No necesita instalación.
+1. Descarga el `.exe` de la [página de versiones](https://github.com/aimargg42/madhub/releases). No necesita instalación.
 2. Cierra la web del ratón y cualquier otra app que lo controle.
 3. Ábrelo. Windows puede avisar de que no conoce al autor, porque el programa no está firmado.
 4. Si tenías el ratón personalizado, exporta el perfil en la web e impórtalo **antes de cambiar nada**.
