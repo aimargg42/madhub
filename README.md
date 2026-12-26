@@ -1,0 +1,108 @@
+# MadHub
+
+Aplicación **no oficial** para Windows que configura el ratón **MadMouse Neo** y el teclado
+**KatBoard Neo** de MadKat desde una sola ventana, con accesos rápidos en la bandeja.
+
+> **Versión preliminar (0.2.3).** Funciona en el equipo donde se ha desarrollado, con un ratón y un
+> teclado. No está hecha ni respaldada por MadKat. Úsala bajo tu responsabilidad.
+
+*English summary: unofficial Windows app for the MadKat MadMouse Neo and KatBoard Neo. It documents both
+HID protocols and [the process we followed](docs/PROCESO.md), so you can try it with other brands.*
+
+![Color por tecla y cambio de teclas](docs/capturas/teclado.png)
+
+## Por qué existe
+
+El MadMouse solo se podía configurar desde una web y para el KatBoard Neo no encontramos ningún
+programa oficial: todo se hace con teclas Fn. Queríamos una app de Windows que se quedara en la bandeja.
+
+| Quiero… | Está en |
+| --- | --- |
+| Usar la app | [Instalación](#instalación) |
+| Hacer lo mismo con otro teclado o ratón | [docs/PROCESO.md](docs/PROCESO.md) |
+| Ver los paquetes del ratón | [docs/PROTOCOLO-RATON.md](docs/PROTOCOLO-RATON.md) |
+| Ver los paquetes del teclado | [docs/PROTOCOLO-TECLADO.md](docs/PROTOCOLO-TECLADO.md) |
+| Saber qué está probado y qué no | [docs/PRUEBAS.md](docs/PRUEBAS.md) |
+| Ver cómo ha evolucionado | [CAMBIOS.md](CAMBIOS.md) |
+
+## Funciones
+
+**Ratón (MadMouse Neo, por cable o 2,4 GHz)**
+
+- 6 botones: clics, combinaciones de teclas, disparo rápido, multimedia, DPI y macros.
+- Macros de hasta 125 acciones: grabar, editar y repetir.
+- 7 niveles de DPI, cada uno con su color.
+- Tasa de sondeo de hasta 8000 Hz, altura de despegue, suspensión y ajustes del sensor.
+- 8 modos de luz, contando el apagado.
+- Perfiles, con importación y exportación en el formato de la web oficial.
+- Batería en el icono de la bandeja.
+
+**Teclado (KatBoard Neo, ISO en español)**
+
+- 20 efectos, con color, brillo, velocidad y dirección cuando el efecto lo admite.
+- Color por tecla, pintando sobre un dibujo del teclado.
+- Cambio de la función de cualquier tecla menos Fn.
+- Macros y funciones multimedia en cualquier tecla menos Fn. Las ejecuta la app.
+
+**Aplicación**
+
+- Se minimiza a la bandeja y puede arrancar con Windows.
+
+![Ajustes del ratón](docs/capturas/raton.png)
+
+*Las capturas del ratón son de MadMouse, la app anterior; MadHub conserva esas páginas.*
+
+## Instalación
+
+1. Descarga `MadHub.exe` de la página de versiones (Releases) de este repositorio. No necesita instalación.
+2. Cierra la web del ratón y cualquier otra app que lo controle.
+3. Ábrelo. Windows puede avisar de que no conoce al autor, porque el programa no está firmado.
+4. Si tenías el ratón personalizado, exporta el perfil en la web e impórtalo **antes de cambiar nada**.
+
+## Lo que conviene saber
+
+- **El ratón no deja leer su configuración.** La app muestra la última que ha enviado ella.
+- **El teclado informa de su luz**, así que también se ven los cambios hechos con Fn. Los colores por
+  tecla y las teclas cambiadas no se pueden leer; la app guarda una copia.
+- **Las macros y las multimedia del teclado necesitan MadHub abierto**, aunque sea en la bandeja. La app
+  atiende la tecla en Windows y hace lo asignado en su lugar.
+  - Valen para esa tecla en cualquier teclado conectado.
+  - No actúan sobre programas abiertos como administrador.
+  - Algunos juegos pueden no aceptarlas. Comprueba las normas del juego: su antitrampas podría
+    considerarlas automatización.
+- **Privacidad:** mientras haya macros o multimedia asignadas, la app ve las pulsaciones para reconocer
+  esas teclas. No guarda lo que escribes y no se conecta a internet.
+- Los datos están en `%APPDATA%\MadHub`: `config.json`, `keyboard.json` y `madhub.log`.
+
+## Código
+
+Python y PySide6 (Qt). Para generar el `.exe` en Windows, con Python 3.10 o posterior, ejecuta
+`compilar.bat`. Para ejecutarlo desde el código y pasar las pruebas:
+
+```
+pip install -r requirements.txt pytest
+python main.py
+python -m pytest
+```
+
+| Archivos | Qué hacen |
+| --- | --- |
+| `madhub/protocol.py` | Paquetes del ratón, sin abrir ningún dispositivo |
+| `madhub/device.py`, `controller.py` | Comunicación con el ratón y estado |
+| `madhub/kb_protocol.py`, `kb_layout.py` | Paquetes y teclas del teclado |
+| `madhub/keyboard.py`, `kb_store.py` | Comunicación con el teclado y copia de lo que no se puede leer |
+| `madhub/macro_player.py` | Macros y multimedia del teclado en Windows |
+| `madhub/ui/` | Ventana y bandeja |
+| `tests/` | Pruebas, con ratón y teclado simulados |
+| `herramientas/` | Sondeo de solo lectura y pruebas paso a paso |
+
+## Créditos y licencia
+
+- El protocolo del teclado sale de [kbm-driver](https://github.com/notneonworksout-maker/kbm-driver)
+  (MIT), hecho para el EvoFox Ronin. Sin ese trabajo no habría sido posible.
+- El del ratón se entendió a partir de la web de configuración oficial.
+- El código y la documentación se han hecho con Claude, de Anthropic. Las pruebas con los dispositivos
+  reales las ha hecho una persona.
+
+Licencia [MIT](LICENSE). Las de los componentes incluidos están en
+[AVISOS-DE-TERCEROS.md](AVISOS-DE-TERCEROS.md).

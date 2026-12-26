@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+.venv/
+build/
+dist/
+# Resultados de las herramientas y capturas USB: pueden llevar datos del equipo.
+herramientas/**/*.txt
+*.pcap
+*.pcapng
+*.har

@@ -1,0 +1,24 @@
+# Cambios
+
+## 0.2.3 (preliminar)
+- Las macros y multimedia del teclado funcionan: la app atiende la tecla normal en Windows. Ya no hay
+  límite de 12 teclas.
+- Posiciones de luz de Esc, Inicio y «<» corregidas para el KatBoard Neo.
+
+## 0.2.2
+- Primer intento de multimedia, usando F13 a F24 como señal interna. No funcionó: el teclado no las envía.
+
+## 0.2.1
+- «Ajustar teclas» rehecho. Antes encendía las luces de una en una, y 39 de las 108 posiciones no tienen
+  tecla detrás. Ahora se encienden todas de colores y bastan cuatro preguntas por tecla.
+
+## 0.2.0
+- Ratón y teclado en bloques desplegables.
+- Color por tecla, cambio de teclas y macros del teclado.
+
+## 0.1.0
+- Primera versión: todo lo del ratón más las luces del teclado.
+
+## Antes de MadHub
+- **MadMouse 1.0.0:** app con ventana y todos los ajustes del ratón.
+- **MadMouseTray:** mini app de bandeja con DPI, luz y batería.
