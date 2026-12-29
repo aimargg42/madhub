@@ -1,6 +1,6 @@
 # Qué se ha probado
 
-A 29 de diciembre de 2026, con la 0.3.0. Hay tres niveles, y no valen lo mismo:
+A 29 de diciembre de 2026, con la 0.3.1. Hay tres niveles, y no valen lo mismo:
 
 - **Real:** una persona lo vio en sus dispositivos. Un ratón, un teclado y un PC con Windows.
 - **Wine:** el `.exe` en un Windows emulado, sin dispositivos reales.

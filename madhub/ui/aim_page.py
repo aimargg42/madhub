@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 
 from PySide6.QtCore import QLocale, QPointF, QRectF, Qt, QTimer
-from PySide6.QtGui import QColor, QPainter, QPen, QPolygonF
+from PySide6.QtGui import QColor, QGuiApplication, QPainter, QPen, QPolygonF
 from PySide6.QtWidgets import QDoubleSpinBox, QGridLayout, QHBoxLayout, QMessageBox, QWidget
 
 from .. import protocol as p
@@ -15,7 +15,7 @@ from ..aim.play import Play, TurnCheck, sensitivity_test, training
 from ..aim.store import AimStore, Result
 from . import theme
 from .capture import spin
-from .pages import Page
+from .pages import Page, confirm
 from .widgets import Panel, Segmented, button, label
 
 log = logging.getLogger(__name__)
@@ -182,6 +182,7 @@ class AimPage(Page):
         self.use_dpi = button("", self.apply_dpi)
         row.addWidget(self.use_dpi)
         row.addStretch(1)
+        row.addWidget(button("Borrar la última prueba…", self.delete_last))
         self.result_panel.box.addLayout(row)
         self.apply_hint = label("", "muted", wrap=True)
         self.result_panel.box.addWidget(self.apply_hint)
@@ -306,6 +307,13 @@ class AimPage(Page):
             + (" Cambiar el DPI evita entrar en los ajustes del juego, pero es menos exacto y también cambia "
                "la velocidad del cursor en Windows." * self.c.connected))
 
+    def delete_last(self) -> None:
+        last = self.store.mine()[-1]
+        if confirm(self.window(), "Borrar la última prueba", f"Se borrará la prueba de {self.store.game.name} del "
+                   f"{last['date']} y dejará de contar para la recomendación.", "Borrar"):
+            self.store.sessions.remove(last)
+            self._save()
+
     def apply_sens(self) -> None:
         self.store.sens = self.new_sens
         self.sens.lineEdit().setModified(False)
@@ -398,7 +406,10 @@ class AimPage(Page):
         self._played_dpi = self.mouse_dpi()
         self.window_ = AimWindow(play, self.mouse, self.store.game.tan_v, rawmouse.confine)
         self.window_.closed.connect(lambda reason: self._closed(play, done, reason), Qt.QueuedConnection)
-        self.window_.setScreen(self.screen())
+        # En el monitor principal, aunque MadHub esté en otro. Windows mira la posición, no solo la pantalla.
+        main = QGuiApplication.primaryScreen()
+        self.window_.setScreen(main)
+        self.window_.setGeometry(main.geometry())
         self.window_.showFullScreen()
         self.window_.requestActivate()
 

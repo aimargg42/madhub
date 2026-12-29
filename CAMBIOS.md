@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.3.1
+
+- La prueba y el entrenamiento se abren siempre en el monitor principal.
+- Se puede borrar la última prueba para que no cuente en la recomendación.
+
 ## 0.3.0
 
 - Sección «Puntería»: prueba a ciegas para encontrar tu sensibilidad, con resultado aplicable en el juego

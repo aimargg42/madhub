@@ -255,6 +255,21 @@ def test_results_survive_and_add_up(page):
     assert not page.result_panel.isVisibleTo(page)
 
 
+def test_last_test_can_be_deleted(page, monkeypatch):
+    connect(page)
+    add_session(page, 0.0)
+    kept = page.headline.text()
+    add_session(page, -0.4)
+    monkeypatch.setattr("madhub.ui.aim_page.confirm", lambda *a: False)
+    page.delete_last()
+    assert len(page.store.sessions) == 2
+    monkeypatch.setattr("madhub.ui.aim_page.confirm", lambda *a: True)
+    page.delete_last()
+    assert page.headline.text() == kept and len(AimStore().sessions) == 1
+    page.delete_last()
+    assert not page.result_panel.isVisibleTo(page) and AimStore().sessions == []
+
+
 def test_damaged_file_is_set_aside(page):
     path = page.store.path
     path.parent.mkdir(parents=True, exist_ok=True)
