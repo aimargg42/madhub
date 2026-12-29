@@ -35,7 +35,9 @@ A 29 de diciembre de 2026, con la 0.3.1. Hay tres niveles, y no valen lo mismo:
 | Función | Nivel | Detalle |
 | --- | --- | --- |
 | Fluidez y lectura del ratón | Real | Con un prototipo: 60 imágenes por segundo a 60 Hz, ninguna tarde |
+| Uso general de la sección | Real | «Funciona correctamente todo», con la 0.3.1, sin detallar funciones |
 | Prueba completa, entrenar, comprobar giro | Wine | Con un jugador automático y tiempos acortados |
+| Abrir en el monitor principal | Wine | Con el secundario a cada lado. El fallo de la 0.3.0 lo vio una persona |
 | Cálculo | Simulado | Si no hay mejora posible, propone un cambio a cerca del 2 % de los jugadores simulados (al 10 % si todas las sensibilidades les van casi igual) |
 | Que la recomendación mejore a personas reales | Sin probar | |
 | Que el giro sea igual que en cada juego | Sin confirmar | Conversión contrastada con otros proyectos; en Fortnite, una persona notó el prototipo «un poco lento» |
