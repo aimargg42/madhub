@@ -62,7 +62,7 @@ que no cambia nada, y solo si ya coincide todo lo demás.
 | Nombres USB | Real | Leídos en Windows, por cable y 2,4 GHz |
 | Ignorar un teclado de otra marca | Real | Con la 0.3.3: detecta los dispositivos al instante e ignora los genéricos |
 | Volver a detectar el KatBoard al enchufarlo | Real | Con la 0.3.3 |
-| Ratón por cable con esta comprobación | Sin confirmar | Con el receptor sí se ha usado |
+| Ratón con esta comprobación | Real | Por cable y con el receptor |
 | Rechazar dispositivos que comparten números | Simulado | Mismo VID y PID con otro nombre, otra telemetría u otra respuesta |
 
 Un dispositivo de otra marca que copiara a la vez los números, el nombre y las respuestas no se

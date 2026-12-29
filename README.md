@@ -26,6 +26,21 @@ programa oficial: todo se hace con teclas Fn. Queríamos una app de Windows que 
 | Saber qué está probado y qué no | [docs/PRUEBAS.md](docs/PRUEBAS.md) |
 | Ver cómo ha evolucionado | [CAMBIOS.md](CAMBIOS.md) |
 
+## Protección de otros dispositivos
+
+**Novedad de la 0.3.3.** MadHub solo configura el MadMouse Neo y el KatBoard Neo. Los fabricantes de chips
+reutilizan a veces los mismos números USB en productos de marcas distintas, y no sabemos qué harían
+nuestras órdenes en un dispositivo que no sea de MadKat. Para protegerlos, antes de enviar un cambio
+MadHub comprueba:
+
+1. los números USB (VID y PID) y la interfaz de configuración;
+2. el nombre USB, y en el teclado también el fabricante;
+3. que responda como ese modelo, cada vez que se conecta.
+
+Si algo no cuadra, muestra «No reconocido» y no le cambia nada. Además, el KatBoard se detecta antes al
+volver a enchufarlo. Los detalles y las pruebas están en
+[docs/PRUEBAS.md](docs/PRUEBAS.md#bloqueo-de-dispositivos-desconocidos).
+
 ## Funciones
 
 **Ratón (MadMouse Neo, por cable o 2,4 GHz)**
@@ -120,9 +135,6 @@ jugadores simulados, no con un grupo de personas. Está explicado en [docs/PUNTE
     considerarlas automatización.
 - **Privacidad:** mientras haya macros o multimedia asignadas, la app ve las pulsaciones para reconocer
   esas teclas. No guarda lo que escribes y no se conecta a internet.
-- **Solo toca el MadMouse Neo y el KatBoard Neo.** No abre dispositivos con otro VID y PID. Si uno los
-  comparte pero no es de estos modelos, sale «No reconocido» y no recibe nada
-  ([cómo lo comprueba](docs/PRUEBAS.md#bloqueo-de-dispositivos-desconocidos)).
 - Los datos están en `%APPDATA%\MadHub`: `config.json`, `keyboard.json`, `aim.json` y `madhub.log`.
 
 ## Código
