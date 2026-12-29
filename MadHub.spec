@@ -3,7 +3,7 @@ from PyInstaller.utils.win32.versioninfo import (
     FixedFileInfo, StringFileInfo, StringStruct, StringTable, VarFileInfo, VarStruct, VSVersionInfo,
 )
 
-VERSION = "0.3.2"
+VERSION = "0.3.3"
 numbers = tuple(int(x) for x in VERSION.split(".")) + (0,)
 
 a = Analysis(

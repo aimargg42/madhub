@@ -127,3 +127,36 @@ def test_copies_madmouse_profiles_once(tmp_path, monkeypatch):
     old.save()
     assert not store_module.import_from_madmouse() and Store().profile["name"] == "Mío"
     assert json.loads(old.path.read_text("utf-8"))["profiles"][0]["name"] == "Otro"
+
+
+def test_replug_is_noticed_soon_even_with_the_normal_poll(kb, fake, monkeypatch):
+    wait(lambda: kb.connected)
+    fake.present = False
+    wait(lambda: not kb.connected)
+    monkeypatch.setattr("madhub.keyboard.POLL", 60)
+    fake.present = True
+    start = time.monotonic()
+    wait(lambda: kb.connected)
+    assert time.monotonic() - start < 1.5
+
+
+def test_insists_when_the_first_queries_get_no_answer(monkeypatch):
+    QApplication.instance() or QApplication([])
+    monkeypatch.setattr("madhub.keyboard.REPLY", 0.05)
+    monkeypatch.setattr("madhub.keyboard.SEARCH", 60)       # solo vale el primer intento
+    fake = FakeKeyboard()
+    answer = fake.write
+
+    def write(packet):
+        answer(packet)
+        if len(fake.sent) < 3:
+            fake.replies.clear()
+        return 65
+
+    fake.write = write
+    keyboard = Keyboard(fake)
+    keyboard.start()
+    try:
+        wait(lambda: keyboard.connected)
+    finally:
+        keyboard.stop()

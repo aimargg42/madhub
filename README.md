@@ -3,7 +3,7 @@
 Aplicación **no oficial** para Windows que configura el ratón **MadMouse Neo** y el teclado
 **KatBoard Neo** de MadKat desde una sola ventana, con accesos rápidos en la bandeja.
 
-> **Versión preliminar (0.3.2).** Funciona en el equipo donde se ha desarrollado, con un ratón y un
+> **Versión preliminar (0.3.3).** Funciona en el equipo donde se ha desarrollado, con un ratón y un
 > teclado. No está hecha ni respaldada por MadKat. Úsala bajo tu responsabilidad.
 
 *English summary: unofficial Windows app for the MadKat MadMouse Neo and KatBoard Neo. It documents both

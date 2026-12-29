@@ -21,6 +21,8 @@ from .macro_player import MacroEngine, media_macro
 log = logging.getLogger(__name__)
 
 POLL = 3.0              # segundos entre consultas, para ver los cambios hechos con Fn
+SEARCH = 1.0            # segundos entre búsquedas mientras no está conectado
+QUERY_TRIES = 3         # recién enchufado, puede no contestar a la primera
 REPLY = 0.4             # espera máxima de una respuesta
 CONFIRM_TRIES = 12
 PAINT_DELAY, SAVE_DELAY = 120, 1500     # milisegundos desde el último cambio de color
@@ -58,6 +60,7 @@ class KeyboardThread(threading.Thread):
         self._device = None
         self._linked = False
         self._blocked = False
+        self._last_failure = None           # para no repetir la misma línea en el registro
 
     def submit(self, name: str, token: int, data) -> None:
         """Encola un envío; uno nuevo del mismo tipo sustituye al que espere."""
@@ -82,12 +85,15 @@ class KeyboardThread(threading.Thread):
             except Exception as error:      # desconectado o sin acceso
                 if self._linked:
                     log.warning("Se perdió el teclado: %s", error)
+                elif str(error) != self._last_failure:
+                    self._last_failure = str(error)
+                    log.info("El teclado está enchufado, pero aún no contesta: %s", error)
                 self._drop()
                 if job:
                     self._emit("sent", (name, job[0], False, None))
             with self._wake:
                 if not self._jobs and not self._stopping:
-                    self._wake.wait(POLL)
+                    self._wake.wait(POLL if self._linked else SEARCH)
         self._drop()
 
     def _drop(self) -> None:
@@ -122,11 +128,16 @@ class KeyboardThread(threading.Thread):
             log.info("Teclado, envío «%s»: %s", name, "correcto" if ok else f"informa {light}")
             self._emit("sent", (name, token, ok, light))
             return
-        light = self._query()
+        light = None
+        for _ in range(QUERY_TRIES):
+            light = self._query()
+            if light:
+                break
         if not light:
             raise OSError("sin respuesta")
         if not self._linked:
             self._linked = True
+            self._last_failure = None
             log.info("KatBoard conectado: %s", light)
             self._emit("link", True)
         self._emit("light", light)

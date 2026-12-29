@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.3.3
+
+- Al volver a enchufar el KatBoard, MadHub lo busca cada segundo en vez de cada tres e insiste si no
+  contesta a la primera.
+
 ## 0.3.2
 
 - Bloqueo de dispositivos desconocidos: además del VID y el PID, MadHub exige el nombre USB del MadMouse o

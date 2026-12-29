@@ -1,6 +1,6 @@
 # Qué se ha probado
 
-A 29 de diciembre de 2026, con la 0.3.2. Hay tres niveles, y no valen lo mismo:
+A 29 de diciembre de 2026, con la 0.3.3. Hay tres niveles, y no valen lo mismo:
 
 - **Real:** una persona lo vio en sus dispositivos. Un ratón, un teclado y un PC con Windows.
 - **Wine:** el `.exe` en un Windows emulado, sin dispositivos reales.
@@ -81,7 +81,7 @@ distinguiría.
 
 ## Pruebas automáticas
 
-136 pruebas, todas correctas el 29 de diciembre de 2026 en Linux con Python 3.12:
+138 pruebas, todas correctas el 29 de diciembre de 2026 en Linux con Python 3.12:
 
 ```
 python -m pytest
