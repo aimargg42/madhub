@@ -13,6 +13,8 @@ from __future__ import annotations
 VID = 0x04F3
 PID_USB = 0x026E
 PID_DONGLE = 0x026F
+# El VID es de Elan, que fabrica chips para muchas marcas: hace falta también el nombre.
+PRODUCT = "MadMouse"
 
 REPORT_CMD = 6
 REPORT_STATUS = 4
@@ -213,3 +215,9 @@ def parse_status(report: bytes) -> dict | None:
         "max_rate": report[8],
         "sensor": report[9],
     }
+
+
+def is_known_status(status: dict) -> bool:
+    """La telemetría tiene los valores que da este ratón; con otro modelo no cuadrarían."""
+    return (status["online"] and status["level"] < 8 and status["rate"] in RATES
+            and status["light_mode"] in LIGHT_MODES and status["sensor"] in SENSOR_MAX_DPI)

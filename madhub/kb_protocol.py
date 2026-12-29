@@ -8,6 +8,7 @@ luz en la respuesta de estado se ha deducido de las lecturas de ese mismo teclad
 from __future__ import annotations
 
 VID, PID = 0x1A2C, 0xB820
+MANUFACTURER, PRODUCT = "Shinetek Technology", "USB Gaming Keyboard"
 USAGE_PAGE, USAGE = 0xFF02, 0x0002
 SIZE = 64
 HEADER = bytes([0xAA, 0x55, 0xCC, 0x33])

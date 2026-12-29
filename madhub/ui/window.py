@@ -24,6 +24,9 @@ from .macros import MacrosPage
 from .pages import ButtonsPage, DpiPage, LightPage, PerformancePage, SettingsPage, confirm
 from .widgets import Battery, ComboBox, button, label
 
+BLOCKED = "No reconocido"
+BLOCKED_TIP = "Se parece a un dispositivo MadKat, pero no lo es. MadHub no le envía nada."
+
 
 class MainWindow(QMainWindow):
     hidden_to_tray = Signal()
@@ -226,8 +229,11 @@ class MainWindow(QMainWindow):
         self.refresh_status()
 
     def refresh_keyboard(self) -> None:
+        blocked = self.kb.blocked and not self.kb.connected
         self.keyboard_section.set_status(
-            "Conectado" if self.kb.connected else "No detectado", self.kb.connected)
+            "Conectado" if self.kb.connected else BLOCKED if blocked else "No detectado",
+            self.kb.connected)
+        self.keyboard_section.header.setToolTip(BLOCKED_TIP if blocked else "")
         for page in self.keyboard_pages:
             page.refresh()
 
@@ -236,11 +242,13 @@ class MainWindow(QMainWindow):
         known = c.battery is not None
         self.battery.setVisible(known)
         self.battery.set_state(c.battery, c.stale)
-        text = "No detectado" if not c.connected else "Por cable" if c.wired else "2,4 GHz"
+        text = (BLOCKED if c.blocked else "No detectado") if not c.connected else "Por cable" if c.wired else "2,4 GHz"
         if known:
             text += f" · {c.battery} %"
         self.mouse_section.set_status(text, c.connected)
-        if c.connected and not known:
+        if c.blocked and not c.connected:
+            tip = BLOCKED_TIP
+        elif c.connected and not known:
             tip = "Mueve el ratón para ver la batería"
         elif c.full:
             tip = "Carga completa"

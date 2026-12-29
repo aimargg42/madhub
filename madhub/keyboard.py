@@ -29,11 +29,17 @@ PAINT_DELAY, SAVE_DELAY = 120, 1500     # milisegundos desde el último cambio d
 class HidKeyboard:
     """Acceso real por hidapi."""
 
+    blocked = False         # hay un teclado con el mismo VID y PID que no es un KatBoard
+
     def open(self):
         """Dispositivo abierto, o None si no está conectado."""
         import hid
 
-        for d in hid.enumerate(k.VID, k.PID):
+        devices = hid.enumerate(k.VID, k.PID)
+        ours = [d for d in devices if (d["manufacturer_string"] or "").strip() == k.MANUFACTURER
+                and (d["product_string"] or "").strip() == k.PRODUCT]
+        self.blocked = bool(devices) and not ours
+        for d in ours:
             if d["usage_page"] == k.USAGE_PAGE and d["usage"] == k.USAGE:
                 device = hid.device()
                 device.open_path(d["path"])
@@ -51,6 +57,7 @@ class KeyboardThread(threading.Thread):
         self._stopping = False
         self._device = None
         self._linked = False
+        self._blocked = False
 
     def submit(self, name: str, token: int, data) -> None:
         """Encola un envío; uno nuevo del mismo tipo sustituye al que espere."""
@@ -97,6 +104,10 @@ class KeyboardThread(threading.Thread):
     def _step(self, name, job) -> None:
         if not self._device:
             self._device = self._transport.open()
+            if self._transport.blocked != self._blocked:
+                self._blocked = self._transport.blocked
+                log.warning("Teclado bloqueado, no es un KatBoard: %s", self._blocked)
+                self._emit("blocked", self._blocked)
         if not self._device:
             self._drop()
             if job:
@@ -190,6 +201,7 @@ class Keyboard(QObject):
         self.store = store or KeyboardStore()
         self.engine = engine or MacroEngine()
         self.connected = False
+        self.blocked = False
         self.light: dict | None = None
         self._bright = k.BRIGHTNESS_MAX     # para volver a encender
         self._custom_off = False            # se apagó teniendo color por tecla
@@ -406,6 +418,8 @@ class Keyboard(QObject):
             else:
                 self.light = None
                 self._waiting.clear()
+        elif name == "blocked":
+            self.blocked = data
         elif name == "light":
             if "light" in self._waiting or "colors" in self._waiting or data == self.light:
                 return      # hay un cambio en camino: esta lectura ya es antigua

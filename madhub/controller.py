@@ -30,6 +30,7 @@ class Controller(QObject):
         super().__init__(parent)
         self.store = store
         self.pid = None
+        self.blocked = False            # hay un dispositivo parecido que no es el ratón
         self.battery: int | None = None
         self.charging = False
         self.full = False
@@ -234,6 +235,9 @@ class Controller(QObject):
     def _on_event(self, name: str, data) -> None:
         if name == "link":
             self._on_link(data)
+        elif name == "blocked":
+            self.blocked = data
+            self.status_changed.emit()
         elif name == "status":
             self._on_status(data)
         elif name == "sent":
@@ -245,7 +249,7 @@ class Controller(QObject):
             self.charging = self.full = False
             self._last_status = 0.0
         else:
-            self.retry()
+            self._last_retry = float("-inf")    # lo pendiente sale con la primera telemetría
         self.status_changed.emit()
 
     def _on_sent(self, part: str, token: int, ok: bool) -> None:

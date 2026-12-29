@@ -6,6 +6,8 @@ from madhub import protocol as p
 
 
 class FakeMouse:
+    blocked = []
+
     def __init__(self, pids=(p.PID_DONGLE,), telemetry=True):
         self.pids = list(pids)
         self.telemetry = telemetry

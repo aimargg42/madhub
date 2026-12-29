@@ -1,6 +1,6 @@
 # Qué se ha probado
 
-A 29 de diciembre de 2026, con la 0.3.1. Hay tres niveles, y no valen lo mismo:
+A 29 de diciembre de 2026, con la 0.3.2. Hay tres niveles, y no valen lo mismo:
 
 - **Real:** una persona lo vio en sus dispositivos. Un ratón, un teclado y un PC con Windows.
 - **Wine:** el `.exe` en un Windows emulado, sin dispositivos reales.
@@ -42,6 +42,29 @@ A 29 de diciembre de 2026, con la 0.3.1. Hay tres niveles, y no valen lo mismo:
 | Que la recomendación mejore a personas reales | Sin probar | |
 | Que el giro sea igual que en cada juego | Sin confirmar | Conversión contrastada con otros proyectos; en Fortnite, una persona notó el prototipo «un poco lento» |
 
+## Bloqueo de dispositivos desconocidos
+
+Antes de enviar un cambio tienen que coincidir todas estas cosas:
+
+| | MadMouse Neo | KatBoard Neo |
+| --- | --- | --- |
+| VID:PID | `04F3:026E` o `04F3:026F` | `1A2C:B820` |
+| Nombre USB | `MadMouse` | `USB Gaming Keyboard`, de `Shinetek Technology` |
+| Interfaz | Página `000A`, dos colecciones | Página `FF02`, uso `0002` |
+| Respuesta | Telemetría con sensor, sondeo y modo de luz conocidos | Estado con su propio VID y PID |
+
+Si falla el nombre, no se abre el dispositivo para configurarlo. La respuesta se vuelve a comprobar cada
+vez que se conecta. Para obtenerla, al ratón solo se le lee; al teclado se le envía la consulta de estado,
+que no cambia nada, y solo si ya coincide todo lo demás.
+
+| Prueba | Nivel | Detalle |
+| --- | --- | --- |
+| Nombres USB | Real | Leídos en Windows, por cable y 2,4 GHz |
+| Rechazar otros dispositivos | Simulado | Mismo VID y PID con otro nombre, otra telemetría u otra respuesta |
+
+Un dispositivo de otra marca que copiara a la vez los números, el nombre y las respuestas no se
+distinguiría.
+
 ## Aplicación
 
 | Función | Nivel |
@@ -58,7 +81,7 @@ A 29 de diciembre de 2026, con la 0.3.1. Hay tres niveles, y no valen lo mismo:
 
 ## Pruebas automáticas
 
-92 pruebas, todas correctas el 26 de diciembre de 2026 en Linux con Python 3.13:
+136 pruebas, todas correctas el 29 de diciembre de 2026 en Linux con Python 3.12:
 
 ```
 python -m pytest
@@ -69,6 +92,7 @@ Comprueban, entre otras cosas:
 - los paquetes del ratón, byte a byte, contra los que generó la web oficial;
 - los del teclado, contra los que obedeció el teclado real;
 - que conectar solo lee y nunca escribe;
+- que nada se envía a un dispositivo que no se reconoce;
 - que cambiar un DPI no pisa los demás;
 - que lo cambiado sin conexión se envía al volver;
 - que parar una macro suelta sus teclas;

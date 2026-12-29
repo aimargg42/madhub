@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.3.2
+
+- Bloqueo de dispositivos desconocidos: además del VID y el PID, MadHub exige el nombre USB del MadMouse o
+  el fabricante y el nombre del KatBoard, y que respondan como ese modelo antes de enviarles un cambio. Si
+  algo no cuadra, muestra «No reconocido» y no les envía nada.
+
 ## 0.3.1
 
 - La prueba y el entrenamiento se abren siempre en el monitor principal.

@@ -18,22 +18,29 @@ log = logging.getLogger(__name__)
 SCAN_INTERVAL = 2.0
 READ_TIMEOUT_MS = 100
 MAX_ATTEMPTS = 3
+VERIFY_READS = 10        # lecturas en las que esperar la telemetría antes de un envío
 
 
 class HidTransport:
     """Acceso real por hidapi."""
 
+    def __init__(self):
+        self.blocked: list[str] = []    # nombres de los que comparten VID y PID sin ser el ratón
+
     def connections(self) -> list[dict]:
         """Conexiones disponibles; el cable va primero."""
         import hid
 
-        found = []
+        found, blocked = [], set()
         for pid in (p.PID_USB, p.PID_DONGLE):
-            paths = sorted({d["path"] for d in hid.enumerate(p.VID, pid)
-                            if d["usage_page"] == 0x000A})
+            devices = hid.enumerate(p.VID, pid)
+            ours = [d for d in devices if (d["product_string"] or "").strip() == p.PRODUCT]
+            blocked |= {d["product_string"] or "sin nombre" for d in devices if d not in ours}
+            paths = sorted({d["path"] for d in ours if d["usage_page"] == 0x000A})
             # Dos colecciones propias: Col04 da la telemetría y Col05 recibe órdenes.
             if len(paths) >= 2:
                 found.append({"pid": pid, "input": paths[0], "config": paths[-1]})
+        self.blocked = sorted(blocked)
         return found
 
     def open(self, path):
@@ -57,6 +64,8 @@ class DeviceThread(threading.Thread):
         self._stopping = threading.Event()
         self._readers: dict = {}       # pid -> dispositivo abierto para leer
         self._links: list[dict] = []
+        self._verified: set = set()    # conexiones cuya telemetría es la de este ratón
+        self._blocked: list[str] = []
         self._active_pid = None        # conexión por la que responde el ratón
         self._seq = 1
         self._ask_status = False
@@ -104,6 +113,7 @@ class DeviceThread(threading.Thread):
         return self._seq
 
     def _close(self, pid) -> None:
+        self._verified.discard(pid)
         try:
             self._readers.pop(pid).close()
         except Exception:
@@ -111,6 +121,10 @@ class DeviceThread(threading.Thread):
 
     def _scan(self) -> None:
         links = self._transport.connections()
+        if self._transport.blocked != self._blocked:
+            self._blocked = self._transport.blocked
+            log.warning("Dispositivos bloqueados, no son un MadMouse: %s", self._blocked or "ninguno")
+            self._emit("blocked", bool(self._blocked))
         present = {link["pid"] for link in links}
         for pid in [x for x in self._readers if x not in present]:
             self._close(pid)
@@ -158,6 +172,9 @@ class DeviceThread(threading.Thread):
             status = p.parse_status(bytes(data)) if data else None
             if not status:
                 continue
+            if pid not in self._verified and p.is_known_status(status):
+                self._verified.add(pid)
+                log.info("Ratón comprobado (%s)", hex(pid))
             if status["online"] and pid != self._active_pid:
                 self._active_pid = pid
                 self._emit("link", pid)
@@ -171,11 +188,21 @@ class DeviceThread(threading.Thread):
             name, (token, build) = self._jobs.popitem(last=False)
         ok = False
         try:
-            ok = bool(self._links) and self._send_all(build(self._next_seq))
+            ok = self._verify() and self._send_all(build(self._next_seq))
         except Exception:
             log.exception("Fallo al enviar «%s»", name)
         log.info("Envío «%s»: %s", name, "correcto" if ok else "sin respuesta")
         self._emit("sent", (name, token, ok))
+
+    def _verify(self) -> bool:
+        """Nada se escribe hasta que el dispositivo se comporta como un MadMouse."""
+        if self._links and self._active_pid not in self._verified:
+            self._poke()
+            for _ in range(VERIFY_READS):
+                self._read_status()
+                if self._active_pid in self._verified:
+                    break
+        return self._active_pid in self._verified
 
     def _send_all(self, steps) -> bool:
         for packet, wait in steps:

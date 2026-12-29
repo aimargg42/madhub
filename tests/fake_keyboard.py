@@ -2,6 +2,8 @@
 
 
 class FakeKeyboard:
+    blocked = False
+
     def __init__(self, present=True):
         self.present = present
         self.stuck = False                  # acepta órdenes pero no las aplica
