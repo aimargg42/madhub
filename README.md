@@ -3,7 +3,7 @@
 Aplicación **no oficial** para Windows que configura el ratón **MadMouse Neo** y el teclado
 **KatBoard Neo** de MadKat desde una sola ventana, con accesos rápidos en la bandeja.
 
-> **Versión preliminar (0.2.3).** Funciona en el equipo donde se ha desarrollado, con un ratón y un
+> **Versión preliminar (0.3.0).** Funciona en el equipo donde se ha desarrollado, con un ratón y un
 > teclado. No está hecha ni respaldada por MadKat. Úsala bajo tu responsabilidad.
 
 *English summary: unofficial Windows app for the MadKat MadMouse Neo and KatBoard Neo. It documents both
@@ -44,6 +44,15 @@ programa oficial: todo se hace con teclas Fn. Queríamos una app de Windows que 
 - Cambio de la función de cualquier tecla menos Fn.
 - Macros y funciones multimedia en cualquier tecla menos Fn. Las ejecuta la app.
 
+**Puntería**
+
+- Busca la sensibilidad con la que mejor apuntas en Fortnite, Valorant, CS2 o Apex: unos 10 minutos,
+  a ciegas, y da un valor con su margen o te dice que sigas como estás.
+- Aplica el resultado cambiando el DPI del ratón o te da el número para el juego.
+- Dianas y seguimiento para entrenar.
+
+![Puntería, con un resultado de ejemplo](docs/capturas/punteria.png)
+
 **Aplicación**
 
 - Se minimiza a la bandeja y puede arrancar con Windows.
@@ -72,7 +81,7 @@ programa oficial: todo se hace con teclas Fn. Queríamos una app de Windows que 
     considerarlas automatización.
 - **Privacidad:** mientras haya macros o multimedia asignadas, la app ve las pulsaciones para reconocer
   esas teclas. No guarda lo que escribes y no se conecta a internet.
-- Los datos están en `%APPDATA%\MadHub`: `config.json`, `keyboard.json` y `madhub.log`.
+- Los datos están en `%APPDATA%\MadHub`: `config.json`, `keyboard.json`, `aim.json` y `madhub.log`.
 
 ## Código
 
@@ -92,6 +101,7 @@ python -m pytest
 | `madhub/kb_protocol.py`, `kb_layout.py` | Paquetes y teclas del teclado |
 | `madhub/keyboard.py`, `kb_store.py` | Comunicación con el teclado y copia de lo que no se puede leer |
 | `madhub/macro_player.py` | Macros y multimedia del teclado en Windows |
+| `madhub/aim/` | Puntería: ejercicios, cálculo y lectura del ratón ([diseño](docs/PUNTERIA.md)) |
 | `madhub/ui/` | Ventana y bandeja |
 | `tests/` | Pruebas, con ratón y teclado simulados |
 | `herramientas/` | Sondeo de solo lectura y pruebas paso a paso |
@@ -101,6 +111,8 @@ python -m pytest
 - El protocolo del teclado sale de [kbm-driver](https://github.com/notneonworksout-maker/kbm-driver)
   (MIT), hecho para el EvoFox Ronin. Sin ese trabajo no habría sido posible.
 - El del ratón se entendió a partir de la web de configuración oficial.
+- El cálculo de la sensibilidad está adaptado de [XR SensLab](https://github.com/Xyronb1/XR-SensLab)
+  (Apache 2.0).
 - El código y la documentación se han hecho con Claude, de Anthropic. Las pruebas con los dispositivos
   reales las ha hecho una persona.
 

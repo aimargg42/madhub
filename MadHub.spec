@@ -3,7 +3,7 @@ from PyInstaller.utils.win32.versioninfo import (
     FixedFileInfo, StringFileInfo, StringStruct, StringTable, VarFileInfo, VarStruct, VSVersionInfo,
 )
 
-VERSION = "0.2.3"
+VERSION = "0.3.0"
 numbers = tuple(int(x) for x in VERSION.split(".")) + (0,)
 
 a = Analysis(
@@ -14,7 +14,7 @@ a = Analysis(
 )
 
 # Partes de Qt que la aplicación no usa.
-UNUSED = ("opengl32sw", "qt6qml", "qt6quick", "qt6pdf", "qt6svg", "qt6virtualkeyboard", "qt6opengl",
+UNUSED = ("opengl32sw", "qt6qml", "qt6quick", "qt6pdf", "qt6svg", "qt6virtualkeyboard",
           "libcrypto", "libssl", "/tls/", "/networkinformation/", "/generic/",
           "qdirect2d", "qminimal", "qoffscreen", "qjpeg", "qwebp", "qtiff", "qpdf", "qsvg")
 

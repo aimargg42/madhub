@@ -16,6 +16,7 @@ from ..controller import Controller
 from ..keyboard import Keyboard
 from ..store import ConfigError, from_web, new_profile, to_web
 from . import theme
+from .aim_page import AimPage
 from .devices import DeviceSection
 from .keyboard import KeyboardLightPage
 from .keyboard_pages import KeyboardMacrosPage, KeyColorsPage, KeysPage
@@ -117,7 +118,8 @@ class MainWindow(QMainWindow):
             KeyboardLightPage(keyboard, lambda: self.open_page(self.colors_page)), self.colors_page,
             self.keys_page, self.kb_macros_page,
         ]
-        self.pages = [*self.mouse_pages, *self.keyboard_pages, SettingsPage(controller)]
+        self.pages = [*self.mouse_pages, *self.keyboard_pages, AimPage(controller),
+                      SettingsPage(controller)]
         self._nav = QButtonGroup(self)
         self._nav_buttons = [self._add_page(page) for page in self.pages]
 
@@ -144,7 +146,11 @@ class MainWindow(QMainWindow):
         scroll.setWidget(devices)
         scroll.viewport().setAutoFillBackground(False)
         nav.addWidget(scroll, 1)
-        nav.addWidget(self._nav_buttons[-1])
+        general = QVBoxLayout()
+        general.setSpacing(2)
+        for widget in self._nav_buttons[-2:]:
+            general.addWidget(widget)
+        nav.addLayout(general)
 
         self.status = label("", "muted")
         self.status.setMinimumHeight(20)

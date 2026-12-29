@@ -1,5 +1,12 @@
 # Cambios
 
+## 0.3.0
+
+- Sección «Puntería»: prueba a ciegas para encontrar tu sensibilidad, con resultado aplicable en el juego
+  o en el DPI del ratón.
+- «Comprobar giro» para igualar la cámara con la del juego.
+- Entrenamiento de dianas y seguimiento.
+
 ## 0.2.3 (preliminar)
 - Las macros y multimedia del teclado funcionan: la app atiende la tecla normal en Windows. Ya no hay
   límite de 12 teclas.

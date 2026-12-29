@@ -40,7 +40,7 @@ QPushButton {{ background: {RAISED}; border: 1px solid {LINE}; border-radius: 7p
 QPushButton:hover {{ border-color: #5a5a66; }}
 QPushButton:pressed {{ background: #232328; }}
 QPushButton:disabled {{ color: #6a6a73; background: {PANEL}; }}
-QPushButton:focus, QToolButton:focus, QComboBox:focus, QLineEdit:focus, QSpinBox:focus,
+QPushButton:focus, QToolButton:focus, QComboBox:focus, QLineEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus,
 QListWidget:focus, QTableWidget:focus {{ border: 1px solid {ACCENT}; }}
 QPushButton:checked, QPushButton#primary {{ background: {ACCENT}; border-color: {ACCENT}; color: {ON_ACCENT}; }}
 QPushButton#primary:disabled {{ background: {PANEL}; border-color: {LINE}; color: #6a6a73; }}
@@ -57,8 +57,8 @@ QToolButton {{ background: {RAISED}; border: 1px solid {LINE}; border-radius: 7p
 QToolButton:hover {{ border-color: #5a5a66; }}
 QToolButton::menu-indicator {{ image: none; }}
 
-QLineEdit, QSpinBox, QComboBox {{ background: {SIDE}; border: 1px solid {LINE}; border-radius: 7px; padding: 6px 9px; selection-background-color: {ACCENT}; selection-color: {ON_ACCENT}; }}
-QSpinBox::up-button, QSpinBox::down-button {{ width: 0; border: none; }}
+QLineEdit, QSpinBox, QDoubleSpinBox, QComboBox {{ background: {SIDE}; border: 1px solid {LINE}; border-radius: 7px; padding: 6px 9px; selection-background-color: {ACCENT}; selection-color: {ON_ACCENT}; }}
+QSpinBox::up-button, QSpinBox::down-button, QDoubleSpinBox::up-button, QDoubleSpinBox::down-button {{ width: 0; border: none; }}
 QComboBox::drop-down {{ border: none; width: 22px; }}
 QComboBox QAbstractItemView, QMenu {{ background: {PANEL}; border: 1px solid {LINE}; selection-background-color: {RAISED}; selection-color: {TEXT}; outline: 0; }}
 QMenu {{ padding: 5px; }}

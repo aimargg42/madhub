@@ -38,6 +38,19 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## Cálculo de la sensibilidad: XR SensLab
+
+`madhub/aim/estimate.py` es una adaptación a Python de `src/js/estimator.js` de
+[XR SensLab](https://github.com/Xyronb1/XR-SensLab), y las sensibilidades de la prueba salen de su
+`src/js/protocol.js`. Copyright 2026 Xyron, con licencia Apache 2.0:
+[licencias/Apache-2.0.txt](licencias/Apache-2.0.txt). Los cambios se explican al principio del archivo.
+Su aviso (NOTICE) dice:
+
+```
+XR SensLab
+Copyright 2026 Xyron
+```
+
 ## Bibliotecas incluidas en MadHub.exe
 
 | Componente | Licencia |
