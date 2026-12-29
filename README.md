@@ -19,6 +19,7 @@ programa oficial: todo se hace con teclas Fn. Queríamos una app de Windows que 
 | Quiero… | Está en |
 | --- | --- |
 | Usar la app | [Instalación](#instalación) |
+| Encontrar mi sensibilidad para apuntar | [Encontrar tu sensibilidad](#encontrar-tu-sensibilidad) |
 | Hacer lo mismo con otro teclado o ratón | [docs/PROCESO.md](docs/PROCESO.md) |
 | Ver los paquetes del ratón | [docs/PROTOCOLO-RATON.md](docs/PROTOCOLO-RATON.md) |
 | Ver los paquetes del teclado | [docs/PROTOCOLO-TECLADO.md](docs/PROTOCOLO-TECLADO.md) |
@@ -51,7 +52,7 @@ programa oficial: todo se hace con teclas Fn. Queríamos una app de Windows que 
 - Aplica el resultado cambiando el DPI del ratón o te da el número para el juego.
 - Dianas y seguimiento para entrenar.
 
-![Puntería, con un resultado de ejemplo](docs/capturas/punteria.png)
+Cómo se usa, paso a paso, en [Encontrar tu sensibilidad](#encontrar-tu-sensibilidad).
 
 **Aplicación**
 
@@ -67,6 +68,44 @@ programa oficial: todo se hace con teclas Fn. Queríamos una app de Windows que 
 2. Cierra la web del ratón y cualquier otra app que lo controle.
 3. Ábrelo. Windows puede avisar de que no conoce al autor, porque el programa no está firmado.
 4. Si tenías el ratón personalizado, exporta el perfil en la web e impórtalo **antes de cambiar nada**.
+
+## Encontrar tu sensibilidad
+
+La sección «Puntería» sirve con cualquier ratón. Con un MadMouse, además, coge el DPI sola y puede cambiarlo.
+
+**1. Pon tu ajuste de ahora.** Elige el juego y copia la sensibilidad tal como aparece en él. En Fortnite es
+el porcentaje. Si no usas un MadMouse, escribe también el DPI.
+
+![Sección Puntería: ajuste, prueba y entrenamiento](docs/capturas/punteria.png)
+
+**2. Comprueba el giro** (recomendable la primera vez). En el juego, da una vuelta completa y marca en la
+alfombrilla dónde empieza y dónde acaba el ratón. Después haz el mismo recorrido con «Comprobar giro…». Si
+no coincide, MadHub te ofrece corregirlo.
+
+**3. Haz la prueba.** Son unos 10 minutos a pantalla completa, en el monitor principal. Pasas por cinco
+sensibilidades mezcladas, dos veces cada una, sin saber cuál es cada una:
+
+- **Dianas** (izquierda): dispara a cada una en cuanto aparezca.
+- **Seguimiento** (derecha): mantén la mira sobre la diana, que se pone verde cuando estás encima.
+
+Puedes descansar entre bloques. Con Esc la dejas a medias, y la continúas mientras no cierres MadHub.
+
+![Dianas a la izquierda y seguimiento a la derecha](docs/capturas/punteria-juego.png)
+
+**4. Aplica el resultado.** Haz solo una de las dos cosas: poner el número en el juego, o cambiar el DPI del
+ratón con el botón. Si ninguna sensibilidad es claramente mejor, te dirá que te quedes como estás.
+
+![Resultado de ejemplo, con datos simulados](docs/capturas/punteria-resultado.png)
+
+La franja amarilla es el margen: tu mejor valor está probablemente ahí dentro. Repite la prueba otro día para
+afinar, porque los resultados del mismo juego se suman. Si una te ha salido mal, bórrala con «Borrar la última
+prueba…».
+
+**5. Entrena.** «Dianas» y «Seguimiento» son ejercicios de un minuto con tu sensibilidad. Guardan tu mejor
+marca y no cambian la recomendación.
+
+No mide la puntería con mira o zoom. La recomendación es una orientación: el cálculo se ha probado con
+jugadores simulados, no con un grupo de personas. Está explicado en [docs/PUNTERIA.md](docs/PUNTERIA.md).
 
 ## Lo que conviene saber
 
